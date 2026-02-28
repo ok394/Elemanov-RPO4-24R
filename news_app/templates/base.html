@@ -1,0 +1,96 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>News KZ</title>
+    <link rel="stylesheet" href="{% static './css/style.css' %}">
+</head>
+<body>
+    <header class="header">
+        <div class="primary-header">
+            <div class="container">
+                <nav class="desktop-nav">
+                    <a href="/">Home</a>
+                    <a href="#">About</a>
+                    <a href="#">FAQ</a>
+                    <a href="#">Contact us</a>
+                </nav>
+                
+                <div class="burger-btn" id="burger-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+                <nav class="social-nav">
+                    <a href="#"><img src="{% static './img/Threads.svg' %}" alt=""></a>
+                    <a href="#"><img src="{% static './img/Telegram.svg' %}" alt=""></a>
+                    <a href="#"><img src="{% static './img/Instagram.svg'%}" alt=""></a>
+                </nav>
+            </div>
+        </div>
+
+        <div class="secondary-header">
+            <div class="container">
+                <div class="container-fluid">
+                    <a href="{% url 'admin:index' %}" class="header-login">
+                        <img src="{% static './img/login.svg' %}" alt="">
+                        <span>Login</span>
+                    </a>
+                    <a href="/" class="header-logo">
+                        <img src="{% static './img/logo.svg' %}" alt="">
+                    </a>
+                    <a href="tel:+77771234567" class="header-phone">
+                        <img src="{% static './img/call.svg' %}" alt="">
+                        <span>+7 777 123 45 67</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="third-header" id="mobile-menu">
+            <div class="container">
+                <div class="container-fluid">
+                    <nav class="main-nav">
+                        <a href="{% url 'all_news' %}">All news</a>
+                        {% for category in categories %}
+                        <a href="{% url 'news_by_category' pk=category.pk %}">{{ category.name }}</a>
+                        {% endfor %}
+                    </nav>
+                    <a href="{% url 'search_page' %}" class="search-link">
+                        <img src="{% static './img/search.svg' %}" alt="">
+                        <span>Search</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <a href="#"><img src="{% static './img/logo-white.svg' %}" alt=""></a>
+            <p>&copy;TOO Qaznews 2026, All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const burgerBtn = document.getElementById('burger-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            burgerBtn.addEventListener('click', function() {
+                burgerBtn.classList.toggle('active');
+                mobileMenu.classList.toggle('active');
+                document.body.classList.toggle('no-scroll'); // Чтобы страница не крутилась при открытом меню
+            });
+        });
+    </script>
+</body>
+</html>
